@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prefect-giky-media-review"
+version = "0.1.0"
+description = "Read existing Giky API task status from a Prefect workflow"
+requires-python = ">=3.11"
+dependencies = ["prefect>=3.9.6,<4", "httpx>=0.28,<1"]
+
+[project.urls]
+Homepage = "https://gikyapi.com/"
+Documentation = "https://gikyapi.com/docs/"
+
+[project.entry-points."prefect.collections"]
+prefect_giky_media_review = "prefect_giky_media_review"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prefect_giky_media_review"]
